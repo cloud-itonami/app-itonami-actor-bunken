@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-actor-bunken
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.actorbunkenbibliographicknowledge.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-actor-bunken")
+  (:iri-base "https://itonami.cloud/ns/actor-bunken-bibliographic-knowledge#")
+
+  (class :actor-bunken-bibliographic-knowledge/BunkenRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:actor-bunken-bibliographic-knowledge/DomainGovernedArtifact])
+    (:primary-key :actor-bunken-bibliographic-knowledge/entityId)
+    (:required [:actor-bunken-bibliographic-knowledge/entityId :actor-bunken-bibliographic-knowledge/title :actor-bunken-bibliographic-knowledge/creator :actor-bunken-bibliographic-knowledge/publicationYear :actor-bunken-bibliographic-knowledge/languageCode :actor-bunken-bibliographic-knowledge/lastReconciledAt])
+    (:invariant "Every BunkenRecord must have exactly one entityId that is globally unique across all source systems.")
+    (:meaning "Establishes the canonical identity of a bibliographic record within the actor-bunken knowledge boundary."))
+
+  (class :actor-bunken-bibliographic-knowledge/IdentifierScheme
+    (:extends [:kotoba/Resource])
+    (:implements [:actor-bunken-bibliographic-knowledge/DomainGovernedArtifact])
+    (:primary-key :actor-bunken-bibliographic-knowledge/entityId)
+    (:required [:actor-bunken-bibliographic-knowledge/entityId :actor-bunken-bibliographic-knowledge/schemeCode :actor-bunken-bibliographic-knowledge/schemeName :actor-bunken-bibliographic-knowledge/issuingAuthority :actor-bunken-bibliographic-knowledge/isActive])
+    (:invariant "An IdentifierScheme with schemeCode NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, or ARK must exist before any IdentifierAssignment referencing th")
+    (:meaning "Maintains the authoritative registry of supported bibliographic identifier schemes."))
+
+  (class :actor-bunken-bibliographic-knowledge/IdentifierAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:actor-bunken-bibliographic-knowledge/DomainGovernedArtifact])
+    (:primary-key :actor-bunken-bibliographic-knowledge/entityId)
+    (:required [:actor-bunken-bibliographic-knowledge/entityId :actor-bunken-bibliographic-knowledge/identifierValue :actor-bunken-bibliographic-knowledge/assignedAt :actor-bunken-bibliographic-knowledge/confidenceScore :actor-bunken-bibliographic-knowledge/isVerified])
+    (:invariant "A ReconciliationEvent must reference at least one BunkenRecord and must record a non-null outcome and occurredAt timestamp.")
+    (:meaning "Tracks the full audit trail of cross-source reconciliation attempts and outcomes."))
+
+  (class :actor-bunken-bibliographic-knowledge/ReconciliationEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:actor-bunken-bibliographic-knowledge/DomainGovernedArtifact])
+    (:primary-key :actor-bunken-bibliographic-knowledge/entityId)
+    (:required [:actor-bunken-bibliographic-knowledge/entityId :actor-bunken-bibliographic-knowledge/sourceSystem :actor-bunken-bibliographic-knowledge/outcome :actor-bunken-bibliographic-knowledge/matchCount :actor-bunken-bibliographic-knowledge/occurredAt])
+    (:invariant "A KnowledgeBoundary with exclusions containing 'Charter' or 'Council' must not have any linkType connecting it to non-bibliographic objectTy")
+    (:meaning "Enforces the separation between bibliographic knowledge and other governance domains such as religious Charter or Council state."))
+
+  (class :actor-bunken-bibliographic-knowledge/ActorManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:actor-bunken-bibliographic-knowledge/DomainGovernedArtifact])
+    (:primary-key :actor-bunken-bibliographic-knowledge/entityId)
+    (:required [:actor-bunken-bibliographic-knowledge/entityId :actor-bunken-bibliographic-knowledge/didValue :actor-bunken-bibliographic-knowledge/manifestVersion :actor-bunken-bibliographic-knowledge/isCanonical :actor-bunken-bibliographic-knowledge/lastUpdatedAt])
+    (:invariant "An ActorManifest marked isCanonical=true must have a didValue matching the pattern did:web:etzhayyim.com:actor:bunken or a declared predeces")
+    (:meaning "Ensures that DID identity continuity is preserved across repository moves without minting new actors."))
+
+  (class :actor-bunken-bibliographic-knowledge/KnowledgeBoundary
+    (:extends [:kotoba/Resource])
+    (:implements [:actor-bunken-bibliographic-knowledge/DomainGovernedArtifact])
+    (:primary-key :actor-bunken-bibliographic-knowledge/entityId)
+    (:required [:actor-bunken-bibliographic-knowledge/entityId :actor-bunken-bibliographic-knowledge/boundaryName :actor-bunken-bibliographic-knowledge/scopeDescription :actor-bunken-bibliographic-knowledge/exclusions :actor-bunken-bibliographic-knowledge/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A declared boundary that scopes the bibliographic knowledge owned by the actor, separating it from other governance domains."))
+
+  (relation :actor-bunken-bibliographic-knowledge/recordHasIdentifier
+    (:from :actor-bunken-bibliographic-knowledge/BunkenRecord)
+    (:to :actor-bunken-bibliographic-knowledge/IdentifierAssignment)
+    (:foreign-key :actor-bunken-bibliographic-knowledge/entityId))
+
+  (relation :actor-bunken-bibliographic-knowledge/identifierUnderScheme
+    (:from :actor-bunken-bibliographic-knowledge/IdentifierAssignment)
+    (:to :actor-bunken-bibliographic-knowledge/IdentifierScheme)
+    (:foreign-key :actor-bunken-bibliographic-knowledge/entityId))
+
+  (relation :actor-bunken-bibliographic-knowledge/recordTriggeredEvent
+    (:from :actor-bunken-bibliographic-knowledge/BunkenRecord)
+    (:to :actor-bunken-bibliographic-knowledge/ReconciliationEvent)
+    (:foreign-key :actor-bunken-bibliographic-knowledge/entityId))
+
+  (relation :actor-bunken-bibliographic-knowledge/manifestDefinesBoundary
+    (:from :actor-bunken-bibliographic-knowledge/ActorManifest)
+    (:to :actor-bunken-bibliographic-knowledge/KnowledgeBoundary)
+    (:foreign-key :actor-bunken-bibliographic-knowledge/entityId))
+
+  (relation :actor-bunken-bibliographic-knowledge/boundaryCoversRecord
+    (:from :actor-bunken-bibliographic-knowledge/KnowledgeBoundary)
+    (:to :actor-bunken-bibliographic-knowledge/BunkenRecord)
+    (:foreign-key :actor-bunken-bibliographic-knowledge/entityId))
+
+  (action :actor-bunken-bibliographic-knowledge/discover-bunken-record
+    (:target :actor-bunken-bibliographic-knowledge/BunkenRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new bibliographic record from an external source discovery."))
+
+  (action :actor-bunken-bibliographic-knowledge/reconcile-identifier
+    (:target :actor-bunken-bibliographic-knowledge/IdentifierAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the confidence score and verification status of an identifier assignment after cross-source reconciliation."))
+
+  (action :actor-bunken-bibliographic-knowledge/register-identifier-scheme
+    (:target :actor-bunken-bibliographic-knowledge/IdentifierScheme)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new identifier scheme for use in bibliographic reconciliation."))
+
+  (action :actor-bunken-bibliographic-knowledge/log-reconciliation-event
+    (:target :actor-bunken-bibliographic-knowledge/ReconciliationEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a reconciliation attempt or outcome against an external source system."))
+
+  (action :actor-bunken-bibliographic-knowledge/update-actor-manifest
+    (:target :actor-bunken-bibliographic-knowledge/ActorManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the DID value or version of the actor-bunken manifest artifact."))
+
+  (action :actor-bunken-bibliographic-knowledge/enforce-knowledge-boundary
+    (:target :actor-bunken-bibliographic-knowledge/KnowledgeBoundary)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Toggles enforcement of a knowledge boundary to include or exclude governance domains."))
+
+)
