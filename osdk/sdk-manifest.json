@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-actor-bunken-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiActorBunken",
+  "ontologySha256": "2f82ee7d8148bc684eec8a368e0f7a011786c84f4c04a609a46a9ccae772c2eb",
+  "ontologyMetadataSha256": "2bfde24131367e2a000d76f849d525a3c55a4bd8213be6ced43889b336c85543",
+  "sdkTreeSha256": "d5506e2b52bd34d39c3b78fa0f02eedbd03382e241cd2055c56528b0ef674407",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7f522a9e1cdfa760bafd546c85112ca012e69709fb2452c27e92aa20d537750c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "17c8f8d4f24badbf0368fc8d938d6e644e658a87d6fa83901daf76a2304f7fd8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1a53bae30375041535dc753cdc60db65a67a96d0d09ee175e45bb97110075531"
+    },
+    {
+      "path": "sdk/ontology/actions/discoverBunkenRecord.ts",
+      "sha256": "112e3c1cb13c3d623472d4562d8d21874ff6dae32450879d02866687d699ed70"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceKnowledgeBoundary.ts",
+      "sha256": "229459db515f2679b782cf8b13024c05eb769ba589ea1534e64ff2c27100b3cf"
+    },
+    {
+      "path": "sdk/ontology/actions/logReconciliationEvent.ts",
+      "sha256": "40e76be0defece56b306f11484faafc9af57c4691128366989664ce672f5465c"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileIdentifier.ts",
+      "sha256": "3f3cae2dbf94959068a7ac3141080a5aea61b5f0d4fc6c42fa18614679f8f236"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIdentifierScheme.ts",
+      "sha256": "f976b8218a1fe4f43750f27c1ee76a4bc79230e3e9750333799f9f29e5bebc3c"
+    },
+    {
+      "path": "sdk/ontology/actions/updateActorManifest.ts",
+      "sha256": "9e229c8428802be620d55dce1a9a47d62346e570fc4199caff097679a9252da9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a92da03a29f4110601d14e06e9e3279f75625dd38fe1fb4517012ac956fca541"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "899cc00dafdd6e181850deaf235b205f62084d936a5f637ffb3644649ddd98c1"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorManifest.ts",
+      "sha256": "24a33ad729d91ec46670394d355d887907ee751e30945c0eb900468b3222a2c1"
+    },
+    {
+      "path": "sdk/ontology/objects/BunkenRecord.ts",
+      "sha256": "c8f30005caf9c07fd109bff87163b78c5b87ea02d487751aa81a7d95d7970fa9"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentifierAssignment.ts",
+      "sha256": "014c524bc1cda6bd3f234dbd75477df2dfd022dce5bc64039fe575487374e769"
+    },
+    {
+      "path": "sdk/ontology/objects/IdentifierScheme.ts",
+      "sha256": "dc7898152f199545a1dad90bb8959e48123b3c9c614b684aca9fdd8326decda7"
+    },
+    {
+      "path": "sdk/ontology/objects/KnowledgeBoundary.ts",
+      "sha256": "69aa446fe8ff80c7e46d3048ef901b6f012c66bb7bb7253ecad8587b4120e27b"
+    },
+    {
+      "path": "sdk/ontology/objects/ReconciliationEvent.ts",
+      "sha256": "b2dba385045e52c716892c7ceeb4872eb79a14a06c669db4b7d29089bde8c100"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
