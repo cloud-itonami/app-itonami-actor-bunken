@@ -18,7 +18,8 @@ import type {
 
 export namespace IdentifierAssignment {
   export type PropertyKeys =
-    | 'assignedAt'
+    | 'assignedTimestamp'
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,22 +27,30 @@ export namespace IdentifierAssignment {
     | 'executionMode'
     | 'governanceStatus'
     | 'identifierValue'
-    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verified';
 
   export interface Links {
     readonly parentRecord: $SingleLinkAccessor<BunkenRecord>;
-    readonly schemeAssignments: IdentifierScheme.ObjectSet;
+    readonly scheme: IdentifierScheme.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedAt'
+     *   display name: 'AssignedTimestamp'
      */
-    readonly assignedAt: $PropType['timestamp'] | undefined;
+    readonly assignedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +96,15 @@ export namespace IdentifierAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +117,12 @@ export namespace IdentifierAssignment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Verified'
+     */
+    readonly verified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +153,7 @@ export interface IdentifierAssignment extends $ObjectTypeDefinition {
     strictProps: IdentifierAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentifierAssignment';
-    description: 'A specific identifier value assigned to a bibliographic record under a particular scheme.';
+    description: 'A concrete identifier value assigned to a bibliographic record under a specific scheme.';
     displayName: 'Identifier Assignment';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface IdentifierAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentRecord: $ObjectMetadata.Link<BunkenRecord, false>;
-      schemeAssignments: $ObjectMetadata.Link<IdentifierScheme, true>;
+      scheme: $ObjectMetadata.Link<IdentifierScheme, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +178,15 @@ export interface IdentifierAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedAt'
+       *   display name: 'AssignedTimestamp'
        */
-      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assignedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +232,15 @@ export interface IdentifierAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +253,12 @@ export interface IdentifierAssignment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Verified'
+       */
+      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.IdentifierAssignment';
     status: 'ACTIVE';

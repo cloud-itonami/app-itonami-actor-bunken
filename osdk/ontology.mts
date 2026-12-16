@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-actor-bunken under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objBunkenRecord = defineObject({
   apiName: "BunkenRecord",
   displayName: "Bibliographic Record",
   pluralDisplayName: "Bibliographic Records",
-  description: "A canonical bibliographic record discovered or reconciled by the actor-bunken knowledge boundary.",
+  description: "A discovered public library or archive record subject to cross-scheme reconciliation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    sourceRegistry: str(),
     title: str(),
-    creator: str(),
     publicationYear: int(),
-    languageCode: str(),
-    lastReconciledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    discoveryTimestamp: ts(),
+    reconciliationStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,20 +155,23 @@ export const objIdentifierScheme = defineObject({
   apiName: "IdentifierScheme",
   displayName: "Identifier Scheme",
   pluralDisplayName: "Identifier Schemes",
-  description: "A named bibliographic identifier scheme such as NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, or ARK.",
+  description: "A registered bibliographic identifier scheme such as NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, or ARK.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     schemeCode: str(),
-    schemeName: str(),
-    issuingAuthority: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeUri: str(),
+    registrationTimestamp: ts(),
+    active: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,66 +181,23 @@ export const objIdentifierAssignment = defineObject({
   apiName: "IdentifierAssignment",
   displayName: "Identifier Assignment",
   pluralDisplayName: "Identifier Assignments",
-  description: "A specific identifier value assigned to a bibliographic record under a particular scheme.",
+  description: "A concrete identifier value assigned to a bibliographic record under a specific scheme.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     identifierValue: str(),
-    assignedAt: ts(),
+    assignedTimestamp: ts(),
     confidenceScore: dbl(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objReconciliationEvent = defineObject({
-  apiName: "ReconciliationEvent",
-  displayName: "Reconciliation Event",
-  pluralDisplayName: "Reconciliation Events",
-  description: "An event capturing a cross-source reconciliation attempt or success for bibliographic records.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceSystem: str(),
-    outcome: str(),
-    matchCount: int(),
-    occurredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objActorManifest = defineObject({
-  apiName: "ActorManifest",
-  displayName: "Actor Manifest",
-  pluralDisplayName: "Actor Manifests",
-  description: "The governed manifest artifact that declares the actor-bunken knowledge boundary and its DID identity.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    didValue: str(),
-    manifestVersion: str(),
-    isCanonical: bool(),
-    lastUpdatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    verified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,27 +207,81 @@ export const objKnowledgeBoundary = defineObject({
   apiName: "KnowledgeBoundary",
   displayName: "Knowledge Boundary",
   pluralDisplayName: "Knowledge Boundarys",
-  description: "A declared boundary that scopes the bibliographic knowledge owned by the actor, separating it from other governance domains.",
+  description: "A governed boundary that constrains the bibliographic knowledge scope of the actor, separating it from religious Charter and Council domains.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    boundaryName: str(),
-    scopeDescription: str(),
-    exclusions: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    boundaryScope: str(),
+    enforcementEnabled: bool(),
+    lastEnforcementTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkRecordHasIdentifier = defineLink({
-  apiName: "recordHasIdentifier",
+export const objReconciliationEvent = defineObject({
+  apiName: "ReconciliationEvent",
+  displayName: "Reconciliation Event",
+  pluralDisplayName: "Reconciliation Events",
+  description: "An auditable event capturing a cross-scheme identifier reconciliation attempt or outcome.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    eventTimestamp: ts(),
+    outcome: str(),
+    matchCount: int(),
+    conflictCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objActorManifest = defineObject({
+  apiName: "ActorManifest",
+  displayName: "Actor Manifest",
+  pluralDisplayName: "Actor Manifests",
+  description: "The governed manifest document describing the actor's identity, capabilities, and compatibility identities.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    manifestVersion: str(),
+    didIdentity: str(),
+    compatibilityIdentities: str(),
+    lastUpdatedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkRecordHasIdentifierAssignment = defineLink({
+  apiName: "recordHasIdentifierAssignment",
   one: {
     object: objBunkenRecord,
     metadata: {
@@ -242,31 +303,31 @@ export const linkRecordHasIdentifier = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIdentifierUnderScheme = defineLink({
-  apiName: "identifierUnderScheme",
+export const linkIdentifierAssignmentBelongsToScheme = defineLink({
+  apiName: "identifierAssignmentBelongsToScheme",
   one: {
     object: objIdentifierAssignment,
     metadata: {
-      apiName: "schemeAssignments",
-      displayName: "schemeAssignments",
-      pluralDisplayName: "schemeAssignments",
+      apiName: "scheme",
+      displayName: "scheme",
+      pluralDisplayName: "scheme",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIdentifierScheme,
     metadata: {
-      apiName: "parentScheme",
-      displayName: "parentScheme",
-      pluralDisplayName: "parentScheme",
+      apiName: "assignments",
+      displayName: "assignments",
+      pluralDisplayName: "assignments",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRecordTriggeredEvent = defineLink({
-  apiName: "recordTriggeredEvent",
+export const linkRecordHasReconciliationEvent = defineLink({
+  apiName: "recordHasReconciliationEvent",
   one: {
     object: objBunkenRecord,
     metadata: {
@@ -288,8 +349,31 @@ export const linkRecordTriggeredEvent = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkManifestDefinesBoundary = defineLink({
-  apiName: "manifestDefinesBoundary",
+export const linkKnowledgeBoundaryGovernsRecord = defineLink({
+  apiName: "knowledgeBoundaryGovernsRecord",
+  one: {
+    object: objKnowledgeBoundary,
+    metadata: {
+      apiName: "governedRecordsList",
+      displayName: "governedRecordsList",
+      pluralDisplayName: "governedRecordsList",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBunkenRecord,
+    metadata: {
+      apiName: "governingBoundary",
+      displayName: "governingBoundary",
+      pluralDisplayName: "governingBoundary",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkActorManifestDefinesBoundary = defineLink({
+  apiName: "actorManifestDefinesBoundary",
   one: {
     object: objActorManifest,
     metadata: {
@@ -302,68 +386,72 @@ export const linkManifestDefinesBoundary = defineLink({
   toMany: {
     object: objKnowledgeBoundary,
     metadata: {
-      apiName: "parentManifest",
-      displayName: "parentManifest",
-      pluralDisplayName: "parentManifest",
+      apiName: "definingManifest",
+      displayName: "definingManifest",
+      pluralDisplayName: "definingManifest",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBoundaryCoversRecord = defineLink({
-  apiName: "boundaryCoversRecord",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "actorBunkenBibliographicKnowledgeToRepositoryAnchor",
   one: {
-    object: objKnowledgeBoundary,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "coveredRecords",
-      displayName: "coveredRecords",
-      pluralDisplayName: "coveredRecords",
+      apiName: "actorBunkenBibliographicKnowledgeGovernedRecords",
+      displayName: "actorBunkenBibliographicKnowledgeGovernedRecords",
+      pluralDisplayName: "actorBunkenBibliographicKnowledgeGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objBunkenRecord,
     metadata: {
-      apiName: "parentBoundary",
-      displayName: "parentBoundary",
-      pluralDisplayName: "parentBoundary",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "actorBunkenBibliographicKnowledgeToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "actorBunkenBibliographicKnowledgeDomainItems",
+      displayName: "actorBunkenBibliographicKnowledgeDomainItems",
+      pluralDisplayName: "actorBunkenBibliographicKnowledgeDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBunkenRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionDiscoverBunkenRecord = defineCreateObjectAction({
   objectType: objBunkenRecord,
   apiName: "discover-bunken-record",
   displayName: "Discover Bibliographic Record",
-  description: "Creates a new bibliographic record from an external source discovery.",
+  description: "Creates a new BunkenRecord from an external library or archive source, initiating the discovery pipeline.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    sourceRegistry: reqStr(),
     title: reqStr(),
-    creator: reqStr(),
     publicationYear: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionReconcileIdentifier = defineCreateObjectAction({
-  objectType: objIdentifierAssignment,
-  apiName: "reconcile-identifier",
-  displayName: "Reconcile Identifier",
-  description: "Updates the confidence score and verification status of an identifier assignment after cross-source reconciliation.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    identifierValue: reqStr(),
-    assignedAt: reqTs(),
-    confidenceScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -376,13 +464,51 @@ export const actionRegisterIdentifierScheme = defineCreateObjectAction({
   objectType: objIdentifierScheme,
   apiName: "register-identifier-scheme",
   displayName: "Register Identifier Scheme",
-  description: "Registers a new identifier scheme for use in bibliographic reconciliation.",
+  description: "Registers a new bibliographic identifier scheme (NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, ARK) into the ontology.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     schemeCode: reqStr(),
-    schemeName: reqStr(),
-    issuingAuthority: reqStr(),
+    schemeUri: reqStr(),
+    registrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionReconcileIdentifier = defineCreateObjectAction({
+  objectType: objIdentifierAssignment,
+  apiName: "reconcile-identifier",
+  displayName: "Reconcile Identifier",
+  description: "Attempts cross-scheme reconciliation of an identifier assignment against known schemes and records.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    identifierValue: reqStr(),
+    assignedTimestamp: reqTs(),
+    confidenceScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEnforceKnowledgeBoundary = defineCreateObjectAction({
+  objectType: objKnowledgeBoundary,
+  apiName: "enforce-knowledge-boundary",
+  displayName: "Enforce Knowledge Boundary",
+  description: "Evaluates and enforces the bibliographic knowledge boundary, blocking out-of-scope operations.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    boundaryScope: reqStr(),
+    enforcementEnabled: reqBool(),
+    lastEnforcementTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -395,11 +521,11 @@ export const actionLogReconciliationEvent = defineCreateObjectAction({
   objectType: objReconciliationEvent,
   apiName: "log-reconciliation-event",
   displayName: "Log Reconciliation Event",
-  description: "Records a reconciliation attempt or outcome against an external source system.",
+  description: "Appends an auditable reconciliation event capturing match/conflict outcomes for a bibliographic record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceSystem: reqStr(),
+    eventTimestamp: reqTs(),
     outcome: reqStr(),
     matchCount: reqInt(),
     egressPermitted: reqBool(),
@@ -414,32 +540,13 @@ export const actionUpdateActorManifest = defineCreateObjectAction({
   objectType: objActorManifest,
   apiName: "update-actor-manifest",
   displayName: "Update Actor Manifest",
-  description: "Updates the DID value or version of the actor-bunken manifest artifact.",
+  description: "Updates the actor manifest with new compatibility identities, capabilities, or version changes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    didValue: reqStr(),
     manifestVersion: reqStr(),
-    isCanonical: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionEnforceKnowledgeBoundary = defineCreateObjectAction({
-  objectType: objKnowledgeBoundary,
-  apiName: "enforce-knowledge-boundary",
-  displayName: "Enforce Knowledge Boundary",
-  description: "Toggles enforcement of a knowledge boundary to include or exclude governance domains.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    boundaryName: reqStr(),
-    scopeDescription: reqStr(),
-    exclusions: reqStr(),
+    didIdentity: reqStr(),
+    compatibilityIdentities: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

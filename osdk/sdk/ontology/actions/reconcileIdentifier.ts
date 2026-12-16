@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reconcileIdentifier {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedAt: {
-      displayName: 'AssignedAt';
+    assignedTimestamp: {
+      displayName: 'AssignedTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     confidenceScore: {
       displayName: 'ConfidenceScore';
@@ -59,11 +65,17 @@ export namespace reconcileIdentifier {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,13 +89,21 @@ export namespace reconcileIdentifier {
       nullable: false;
       type: 'string';
     };
+    verified: {
+      displayName: 'Verified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
   };
 
   /**
-   * Updates the confidence score and verification status of an identifier assignment after cross-source reconciliation.
+   * Attempts cross-scheme reconciliation of an identifier assignment against known schemes and records.
    */
   export interface Params {
-    readonly assignedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly assignedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
@@ -99,17 +119,21 @@ export namespace reconcileIdentifier {
 
     readonly identifierValue: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verified?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the confidence score and verification status of an identifier assignment after cross-source reconciliation.
+     * Attempts cross-scheme reconciliation of an identifier assignment against known schemes and records.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reconcileIdentifier.Params,
@@ -124,13 +148,14 @@ export namespace reconcileIdentifier {
 }
 
 /**
- * Updates the confidence score and verification status of an identifier assignment after cross-source reconciliation.
+ * Attempts cross-scheme reconciliation of an identifier assignment against known schemes and records.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} assignedAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} assignedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -138,14 +163,16 @@ export namespace reconcileIdentifier {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} identifierValue
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"boolean">} [verified]
  */
 export interface reconcileIdentifier extends ActionDefinition<reconcileIdentifier.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reconcileIdentifier';
-    description: 'Updates the confidence score and verification status of an identifier assignment after cross-source reconciliation.';
+    description: 'Attempts cross-scheme reconciliation of an identifier assignment against known schemes and records.';
     displayName: 'Reconcile Identifier';
     modifiedEntities: {
       IdentifierAssignment: {

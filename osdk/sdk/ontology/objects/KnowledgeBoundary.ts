@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ActorManifest } from './ActorManifest.js';
 import type { BunkenRecord } from './BunkenRecord.js';
+import type { ActorManifest } from './ActorManifest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,38 @@ import type {
 
 export namespace KnowledgeBoundary {
   export type PropertyKeys =
-    | 'boundaryName'
+    | 'boundaryScope'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enforcementEnabled'
     | 'entityId'
-    | 'exclusions'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'scopeDescription'
+    | 'lastEnforcementTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredRecords: BunkenRecord.ObjectSet;
-    readonly parentManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly definingManifest: $SingleLinkAccessor<ActorManifest>;
+    readonly governedRecordsList: BunkenRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundaryName'
+     *   display name: 'BoundaryScope'
      */
-    readonly boundaryName: $PropType['string'] | undefined;
+    readonly boundaryScope: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +65,15 @@ export namespace KnowledgeBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EnforcementEnabled'
      */
-    readonly entityId: $PropType['string'];
+    readonly enforcementEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Exclusions'
+     *   display name: 'EntityId'
      */
-    readonly exclusions: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,15 +89,21 @@ export namespace KnowledgeBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastEnforcementTimestamp'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastEnforcementTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeDescription'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scopeDescription: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +146,7 @@ export interface KnowledgeBoundary extends $ObjectTypeDefinition {
     strictProps: KnowledgeBoundary.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KnowledgeBoundary';
-    description: 'A declared boundary that scopes the bibliographic knowledge owned by the actor, separating it from other governance domains.';
+    description: 'A governed boundary that constrains the bibliographic knowledge scope of the actor, separating it from religious Charter and Council domains.';
     displayName: 'Knowledge Boundary';
     icon: {
       type: 'blueprint';
@@ -141,14 +155,14 @@ export interface KnowledgeBoundary extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredRecords: $ObjectMetadata.Link<BunkenRecord, true>;
-      parentManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      definingManifest: $ObjectMetadata.Link<ActorManifest, false>;
+      governedRecordsList: $ObjectMetadata.Link<BunkenRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +171,15 @@ export interface KnowledgeBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoundaryName'
+       *   display name: 'BoundaryScope'
        */
-      boundaryName: $PropertyDef<'string', 'nullable', 'single'>;
+      boundaryScope: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,15 +195,15 @@ export interface KnowledgeBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EnforcementEnabled'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      enforcementEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Exclusions'
+       *   display name: 'EntityId'
        */
-      exclusions: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +219,21 @@ export interface KnowledgeBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastEnforcementTimestamp'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastEnforcementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeDescription'
+       *   display name: 'OntologyVerificationState'
        */
-      scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

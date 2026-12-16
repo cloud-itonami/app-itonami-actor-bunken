@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IdentifierAssignment } from './IdentifierAssignment.js';
 import type { ReconciliationEvent } from './ReconciliationEvent.js';
 import type { KnowledgeBoundary } from './KnowledgeBoundary.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +21,37 @@ import type {
 
 export namespace BunkenRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'creator'
+    | 'discoveryTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'languageCode'
-    | 'lastReconciledAt'
+    | 'ontologyVerificationState'
     | 'publicationYear'
+    | 'reconciliationStatus'
+    | 'repositoryAnchorId'
+    | 'sourceRegistry'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly governingBoundary: $SingleLinkAccessor<KnowledgeBoundary>;
     readonly identifierAssignments: IdentifierAssignment.ObjectSet;
-    readonly parentBoundary: $SingleLinkAccessor<KnowledgeBoundary>;
     readonly reconciliationEvents: ReconciliationEvent.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,9 +61,9 @@ export namespace BunkenRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Creator'
+     *   display name: 'DiscoveryTimestamp'
      */
-    readonly creator: $PropType['string'] | undefined;
+    readonly discoveryTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,21 +91,33 @@ export namespace BunkenRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LanguageCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly languageCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastReconciledAt'
-     */
-    readonly lastReconciledAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublicationYear'
      */
     readonly publicationYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReconciliationStatus'
+     */
+    readonly reconciliationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRegistry'
+     */
+    readonly sourceRegistry: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +166,7 @@ export interface BunkenRecord extends $ObjectTypeDefinition {
     strictProps: BunkenRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BunkenRecord';
-    description: 'A canonical bibliographic record discovered or reconciled by the actor-bunken knowledge boundary.';
+    description: 'A discovered public library or archive record subject to cross-scheme reconciliation.';
     displayName: 'Bibliographic Record';
     icon: {
       type: 'blueprint';
@@ -150,20 +175,28 @@ export interface BunkenRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      governingBoundary: $ObjectMetadata.Link<KnowledgeBoundary, false>;
       identifierAssignments: $ObjectMetadata.Link<IdentifierAssignment, true>;
-      parentBoundary: $ObjectMetadata.Link<KnowledgeBoundary, false>;
       reconciliationEvents: $ObjectMetadata.Link<ReconciliationEvent, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +206,9 @@ export interface BunkenRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Creator'
+       *   display name: 'DiscoveryTimestamp'
        */
-      creator: $PropertyDef<'string', 'nullable', 'single'>;
+      discoveryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,33 @@ export interface BunkenRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LanguageCode'
+       *   display name: 'OntologyVerificationState'
        */
-      languageCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastReconciledAt'
-       */
-      lastReconciledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublicationYear'
        */
       publicationYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReconciliationStatus'
+       */
+      reconciliationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRegistry'
+       */
+      sourceRegistry: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,23 +17,38 @@ import type {
 
 export namespace IdentifierScheme {
   export type PropertyKeys =
+    | 'active'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'issuingAuthority'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'schemeCode'
-    | 'schemeName'
+    | 'schemeUri'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentScheme: $SingleLinkAccessor<IdentifierAssignment>;
+    readonly assignments: $SingleLinkAccessor<IdentifierAssignment>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Active'
+     */
+    readonly active: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +82,21 @@ export namespace IdentifierScheme {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingAuthority'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly issuingAuthority: $PropType['string'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +106,9 @@ export namespace IdentifierScheme {
     /**
      *   property status: active
      *
-     *   display name: 'SchemeName'
+     *   display name: 'SchemeUri'
      */
-    readonly schemeName: $PropType['string'] | undefined;
+    readonly schemeUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface IdentifierScheme extends $ObjectTypeDefinition {
     strictProps: IdentifierScheme.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IdentifierScheme';
-    description: 'A named bibliographic identifier scheme such as NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, or ARK.';
+    description: 'A registered bibliographic identifier scheme such as NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, or ARK.';
     displayName: 'Identifier Scheme';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,30 @@ export interface IdentifierScheme extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentScheme: $ObjectMetadata.Link<IdentifierAssignment, false>;
+      assignments: $ObjectMetadata.Link<IdentifierAssignment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Active'
+       */
+      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +217,21 @@ export interface IdentifierScheme extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingAuthority'
+       *   display name: 'RegistrationTimestamp'
        */
-      issuingAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +241,9 @@ export interface IdentifierScheme extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SchemeName'
+       *   display name: 'SchemeUri'
        */
-      schemeName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
