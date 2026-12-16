@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerIdentifierScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    active: {
+      displayName: 'Active';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,16 +53,22 @@ export namespace registerIdentifierScheme {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    issuingAuthority: {
-      displayName: 'IssuingAuthority';
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     schemeCode: {
@@ -59,8 +77,8 @@ export namespace registerIdentifierScheme {
       nullable: false;
       type: 'string';
     };
-    schemeName: {
-      displayName: 'SchemeName';
+    schemeUri: {
+      displayName: 'SchemeUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +98,13 @@ export namespace registerIdentifierScheme {
   };
 
   /**
-   * Registers a new identifier scheme for use in bibliographic reconciliation.
+   * Registers a new bibliographic identifier scheme (NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, ARK) into the ontology.
    */
   export interface Params {
+    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +115,15 @@ export namespace registerIdentifierScheme {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly issuingAuthority: ActionParam.PrimitiveType<'string'>;
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly schemeName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeUri: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerIdentifierScheme {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new identifier scheme for use in bibliographic reconciliation.
+     * Registers a new bibliographic identifier scheme (NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, ARK) into the ontology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerIdentifierScheme.Params,
@@ -124,28 +148,31 @@ export namespace registerIdentifierScheme {
 }
 
 /**
- * Registers a new identifier scheme for use in bibliographic reconciliation.
+ * Registers a new bibliographic identifier scheme (NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, ARK) into the ontology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [active]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} issuingAuthority
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} schemeCode
- * @param {ActionParam.PrimitiveType<"string">} schemeName
+ * @param {ActionParam.PrimitiveType<"string">} schemeUri
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerIdentifierScheme extends ActionDefinition<registerIdentifierScheme.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerIdentifierScheme';
-    description: 'Registers a new identifier scheme for use in bibliographic reconciliation.';
+    description: 'Registers a new bibliographic identifier scheme (NDL, NCID, LCCN, OCLC, VIAF, ISBN, DOI, ARK) into the ontology.';
     displayName: 'Register Identifier Scheme';
     modifiedEntities: {
       IdentifierScheme: {

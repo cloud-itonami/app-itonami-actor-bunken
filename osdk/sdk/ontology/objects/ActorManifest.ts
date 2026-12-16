@@ -17,15 +17,18 @@ import type {
 
 export namespace ActorManifest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'compatibilityIdentities'
     | 'createdAt'
-    | 'didValue'
+    | 'didIdentity'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCanonical'
-    | 'lastUpdatedAt'
+    | 'lastUpdatedTimestamp'
     | 'manifestVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,15 +40,27 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompatibilityIdentities'
+     */
+    readonly compatibilityIdentities: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DidValue'
+     *   display name: 'DidIdentity'
      */
-    readonly didValue: $PropType['string'] | undefined;
+    readonly didIdentity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +88,27 @@ export namespace ActorManifest {
     /**
      *   property status: active
      *
-     *   display name: 'IsCanonical'
+     *   display name: 'LastUpdatedTimestamp'
      */
-    readonly isCanonical: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastUpdatedAt'
-     */
-    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    readonly lastUpdatedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ManifestVersion'
      */
     readonly manifestVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     strictProps: ActorManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorManifest';
-    description: 'The governed manifest artifact that declares the actor-bunken knowledge boundary and its DID identity.';
+    description: "The governed manifest document describing the actor's identity, capabilities, and compatibility identities.";
     displayName: 'Actor Manifest';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface ActorManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       definedBoundaries: $ObjectMetadata.Link<KnowledgeBoundary, true>;
@@ -154,15 +175,27 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompatibilityIdentities'
+       */
+      compatibilityIdentities: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DidValue'
+       *   display name: 'DidIdentity'
        */
-      didValue: $PropertyDef<'string', 'nullable', 'single'>;
+      didIdentity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +223,27 @@ export interface ActorManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCanonical'
+       *   display name: 'LastUpdatedTimestamp'
        */
-      isCanonical: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastUpdatedAt'
-       */
-      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ManifestVersion'
        */
       manifestVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

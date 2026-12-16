@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enforceKnowledgeBoundary {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boundaryName: {
-      displayName: 'BoundaryName';
+    boundaryScope: {
+      displayName: 'BoundaryScope';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,14 +35,14 @@ export namespace enforceKnowledgeBoundary {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
+    enforcementEnabled: {
+      displayName: 'EnforcementEnabled';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
-    exclusions: {
-      displayName: 'Exclusions';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,16 +59,22 @@ export namespace enforceKnowledgeBoundary {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    scopeDescription: {
-      displayName: 'ScopeDescription';
+    lastEnforcementTimestamp: {
+      displayName: 'LastEnforcementTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +92,30 @@ export namespace enforceKnowledgeBoundary {
   };
 
   /**
-   * Toggles enforcement of a knowledge boundary to include or exclude governance domains.
+   * Evaluates and enforces the bibliographic knowledge boundary, blocking out-of-scope operations.
    */
   export interface Params {
-    readonly boundaryName: ActionParam.PrimitiveType<'string'>;
+    readonly boundaryScope: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly enforcementEnabled: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly exclusions: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastEnforcementTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly scopeDescription: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace enforceKnowledgeBoundary {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Toggles enforcement of a knowledge boundary to include or exclude governance domains.
+     * Evaluates and enforces the bibliographic knowledge boundary, blocking out-of-scope operations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enforceKnowledgeBoundary.Params,
@@ -124,28 +140,30 @@ export namespace enforceKnowledgeBoundary {
 }
 
 /**
- * Toggles enforcement of a knowledge boundary to include or exclude governance domains.
+ * Evaluates and enforces the bibliographic knowledge boundary, blocking out-of-scope operations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} boundaryName
+ * @param {ActionParam.PrimitiveType<"string">} boundaryScope
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"boolean">} enforcementEnabled
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} exclusions
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} scopeDescription
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastEnforcementTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enforceKnowledgeBoundary extends ActionDefinition<enforceKnowledgeBoundary.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enforceKnowledgeBoundary';
-    description: 'Toggles enforcement of a knowledge boundary to include or exclude governance domains.';
+    description: 'Evaluates and enforces the bibliographic knowledge boundary, blocking out-of-scope operations.';
     displayName: 'Enforce Knowledge Boundary';
     modifiedEntities: {
       KnowledgeBoundary: {

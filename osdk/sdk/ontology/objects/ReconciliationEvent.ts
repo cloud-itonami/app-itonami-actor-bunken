@@ -17,15 +17,18 @@ import type {
 
 export namespace ReconciliationEvent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conflictCount'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'eventTimestamp'
     | 'executionMode'
     | 'governanceStatus'
     | 'matchCount'
-    | 'occurredAt'
+    | 'ontologyVerificationState'
     | 'outcome'
-    | 'sourceSystem'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,18 @@ export namespace ReconciliationEvent {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConflictCount'
+     */
+    readonly conflictCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +70,12 @@ export namespace ReconciliationEvent {
     /**
      *   property status: active
      *
+     *   display name: 'EventTimestamp'
+     */
+    readonly eventTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,9 +94,9 @@ export namespace ReconciliationEvent {
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +106,9 @@ export namespace ReconciliationEvent {
     /**
      *   property status: active
      *
-     *   display name: 'SourceSystem'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceSystem: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ReconciliationEvent extends $ObjectTypeDefinition {
     strictProps: ReconciliationEvent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReconciliationEvent';
-    description: 'An event capturing a cross-source reconciliation attempt or success for bibliographic records.';
+    description: 'An auditable event capturing a cross-scheme identifier reconciliation attempt or outcome.';
     displayName: 'Reconciliation Event';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface ReconciliationEvent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentRecord: $ObjectMetadata.Link<BunkenRecord, false>;
@@ -151,6 +172,18 @@ export interface ReconciliationEvent extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConflictCount'
+       */
+      conflictCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +205,12 @@ export interface ReconciliationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EventTimestamp'
+       */
+      eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,9 +229,9 @@ export interface ReconciliationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +241,9 @@ export interface ReconciliationEvent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceSystem'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -14,9 +14,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ActorManifest,
   BunkenRecord,
+  RepositoryAnchor,
   IdentifierAssignment,
   IdentifierScheme,
   KnowledgeBoundary,
+  SekaiShushuDomain,
   ReconciliationEvent,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

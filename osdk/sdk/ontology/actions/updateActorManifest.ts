@@ -11,14 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateActorManifest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compatibilityIdentities: {
+      displayName: 'CompatibilityIdentities';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    didValue: {
-      displayName: 'DidValue';
+    didIdentity: {
+      displayName: 'DidIdentity';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,14 +59,8 @@ export namespace updateActorManifest {
       nullable: false;
       type: 'string';
     };
-    isCanonical: {
-      displayName: 'IsCanonical';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastUpdatedAt: {
-      displayName: 'LastUpdatedAt';
+    lastUpdatedTimestamp: {
+      displayName: 'LastUpdatedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -63,6 +69,18 @@ export namespace updateActorManifest {
       displayName: 'ManifestVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,12 +98,16 @@ export namespace updateActorManifest {
   };
 
   /**
-   * Updates the DID value or version of the actor-bunken manifest artifact.
+   * Updates the actor manifest with new compatibility identities, capabilities, or version changes.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compatibilityIdentities: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly didValue: ActionParam.PrimitiveType<'string'>;
+    readonly didIdentity: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,11 +117,13 @@ export namespace updateActorManifest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCanonical: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly lastUpdatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastUpdatedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly manifestVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace updateActorManifest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the DID value or version of the actor-bunken manifest artifact.
+     * Updates the actor manifest with new compatibility identities, capabilities, or version changes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateActorManifest.Params,
@@ -124,28 +148,31 @@ export namespace updateActorManifest {
 }
 
 /**
- * Updates the DID value or version of the actor-bunken manifest artifact.
+ * Updates the actor manifest with new compatibility identities, capabilities, or version changes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} compatibilityIdentities
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} didValue
+ * @param {ActionParam.PrimitiveType<"string">} didIdentity
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCanonical
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdatedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdatedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} manifestVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateActorManifest extends ActionDefinition<updateActorManifest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateActorManifest';
-    description: 'Updates the DID value or version of the actor-bunken manifest artifact.';
+    description: 'Updates the actor manifest with new compatibility identities, capabilities, or version changes.';
     displayName: 'Update Actor Manifest';
     modifiedEntities: {
       ActorManifest: {
